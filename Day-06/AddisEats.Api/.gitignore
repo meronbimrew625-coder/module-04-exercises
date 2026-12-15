@@ -1,0 +1,10 @@
+[Bb]in/
+[Oo]bj/
+[Ll]ogs/
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.cache
+[Tt]est[Rr]esult*/

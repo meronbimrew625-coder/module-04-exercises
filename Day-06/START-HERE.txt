@@ -1,0 +1,4 @@
+Open AddisEats.Api/AddisEats.Api.csproj in Visual Studio.
+Run dotnet restore then dotnet run. Swagger is http://localhost:5080/swagger.
+Read README.md. Capture the actual ambiguity exception, Swagger before/after screenshots,
+and JSON response bodies as instructed. The ambiguity demo is .txt so the API starts normally.

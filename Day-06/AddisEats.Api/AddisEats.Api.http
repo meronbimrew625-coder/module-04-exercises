@@ -1,0 +1,20 @@
+@Host = http://localhost:5080
+### Valid int id
+GET {{Host}}/api/v1/restaurants/1
+### Non-int id should be 404
+GET {{Host}}/api/v1/restaurants/abc
+### Query object
+GET {{Host}}/api/v1/restaurants?area=Bole&maxFeeEtb=30&page=1&limit=5
+### Repeated areas
+GET {{Host}}/api/v1/restaurants?areas=Bole&areas=Piassa&page=1&limit=20
+### No areas means no area filter
+GET {{Host}}/api/v1/restaurants?page=1&limit=20
+### Literal route fix
+GET {{Host}}/api/v1/restaurants/by-name/Bole
+### Get order
+GET {{Host}}/api/v1/orders/1
+### Create order; inspect 201 and Location header
+POST {{Host}}/api/v1/orders
+Content-Type: application/json
+
+{"restaurantId":1,"customerName":"Test Customer","deliveryNote":null}

@@ -1,0 +1,10 @@
+// DEMO ONLY: copy to Controllers/AmbiguousRoutesController.cs temporarily to reproduce ambiguity.
+// Two GET routes have the same shape and same constraint. Run the app and capture the actual
+// startup/endpoint ambiguity exception. Delete the copied .cs file before continuing.
+using Microsoft.AspNetCore.Mvc;
+namespace AddisEats.Api.Controllers;
+[ApiController][Route("api/v1/route-demo")]
+public class AmbiguousRoutesController : ControllerBase {
+ [HttpGet("{id:int}")] public IActionResult First(int id)=>Ok(id);
+ [HttpGet("{restaurantId:int}")] public IActionResult Second(int restaurantId)=>Ok(restaurantId);
+}
