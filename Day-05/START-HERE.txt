@@ -1,0 +1,5 @@
+DAY 56 RESTAURANT API EXERCISES
+
+Open the AddisEats.Api folder in Visual Studio.
+This is a separate Day 56 project. Keep your Day 55 folder unchanged.
+Read AddisEats.Api/README.md for run and test instructions.

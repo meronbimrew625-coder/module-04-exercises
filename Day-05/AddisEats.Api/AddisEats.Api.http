@@ -1,0 +1,17 @@
+@Host = http://localhost:5080
+
+### 1. First page (first five restaurants)
+GET {{Host}}/api/v1/restaurants?page=1&limit=5
+Accept: application/json
+
+### 2. Second page (next five restaurants)
+GET {{Host}}/api/v1/restaurants?page=2&limit=5
+Accept: application/json
+
+### 3. Menu for an existing restaurant
+GET {{Host}}/api/v1/restaurants/1/menu
+Accept: application/json
+
+### 4. Missing restaurant (expected 404)
+GET {{Host}}/api/v1/restaurants/999/menu
+Accept: application/json
