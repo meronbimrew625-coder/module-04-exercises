@@ -1,0 +1,17 @@
+DAY 58 — START HERE
+
+1. Extract the Day58-ApiDesignExercises folder into your existing Git repository as:
+   Day-07\AddisEats.Api
+
+2. Do NOT overwrite Day-05 or Day-06.
+
+3. Open PowerShell and run:
+   cd "M:\IBT\module-04\module-04-exercises\Day-07\AddisEats.Api"
+   dotnet restore
+   dotnet run --urls http://localhost:5080
+
+4. Swagger:
+   http://localhost:5080/swagger
+
+5. Read README.md. All eight exercise sections are included.
+   Exercise 6 has twelve placeholders until you provide the exact class handout.
