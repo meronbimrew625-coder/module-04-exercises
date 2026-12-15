@@ -1,0 +1,13 @@
+DAY 60 — MIDDLEWARE AND FILTERS
+
+Extract this folder to:
+M:\IBT\module-04\module-04-exercises\Day-09\AddisEats.Api
+
+Open AddisEats.Api.csproj in Visual Studio or run:
+dotnet restore
+dotnet run
+
+Swagger: http://localhost:5080/swagger
+
+Read README.md before the Exercise 5 and Exercise 6 scratch-branch experiments.
+Do not overwrite Day-05, Day-06, Day-07, or Day-08.

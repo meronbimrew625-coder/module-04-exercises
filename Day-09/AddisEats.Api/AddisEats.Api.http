@@ -1,0 +1,34 @@
+@baseUrl = http://localhost:5080
+
+### 1. Generated correlation ID
+GET {{baseUrl}}/diagnostics/scoped-hit
+
+### 1. Caller-supplied correlation ID (response should echo it)
+GET {{baseUrl}}/diagnostics/scoped-hit
+X-Correlation-Id: exercise-60-manual-001
+
+### 4. Admin branch without API key -> 401
+GET {{baseUrl}}/admin
+
+### 4. Admin branch with configured development API key -> 200
+GET {{baseUrl}}/admin
+X-API-Key: change-this-development-key
+
+### 5. Scoped service request A
+GET {{baseUrl}}/diagnostics/scoped-hit
+
+### 6. Protected endpoint without demo identity
+GET {{baseUrl}}/diagnostics/protected
+
+### 6. Protected endpoint with demo identity
+GET {{baseUrl}}/diagnostics/protected
+X-Demo-User: meron
+
+### 7. Action filter bound-argument audit
+POST {{baseUrl}}/diagnostics/audit
+Content-Type: application/json
+
+{
+  "note": "Test audit event",
+  "count": 2
+}
