@@ -1,0 +1,16 @@
+DAY 59 — START HERE
+
+Extract the Day59-ValidationErrorHandling folder into your existing repository as:
+Day-08\AddisEats.Api
+
+Do not overwrite Day-05, Day-06, or Day-07.
+
+PowerShell:
+cd "M:\IBT\module-04\module-04-exercises\Day-08\AddisEats.Api"
+dotnet restore
+dotnet run --urls http://localhost:5080
+
+Swagger:
+http://localhost:5080/swagger
+
+Read README.md for all eight exercises and test instructions.

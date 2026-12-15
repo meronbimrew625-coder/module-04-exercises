@@ -1,0 +1,91 @@
+@host = http://localhost:5080
+
+### 1) Place order: server calculates total from menu price
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "restaurantId": 1,
+  "customerName": "Abel Tesfaye",
+  "customerPhone": "0912345678",
+  "items": [
+    { "menuItemId": 1, "quantity": 1 },
+    { "menuItemId": 4, "quantity": 2 }
+  ]
+}
+
+### 2) Invalid Ethiopian phone -> 400 validation response
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "restaurantId": 1,
+  "customerName": "Abel Tesfaye",
+  "customerPhone": "0612345678",
+  "items": [{ "menuItemId": 1, "quantity": 1 }]
+}
+
+### 3) Unknown restaurant -> RESTAURANT_NOT_FOUND
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "restaurantId": 99,
+  "customerName": "Abel Tesfaye",
+  "customerPhone": "0912345678",
+  "items": [{ "menuItemId": 1, "quantity": 1 }]
+}
+
+### 4) Unknown menu item -> MENU_ITEM_NOT_FOUND
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "restaurantId": 1,
+  "customerName": "Abel Tesfaye",
+  "customerPhone": "0912345678",
+  "items": [{ "menuItemId": 999, "quantity": 1 }]
+}
+
+### 5) Server-computed total below 50 ETB -> 422 ORDER_TOTAL_TOO_LOW
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "restaurantId": 1,
+  "customerName": "Abel Tesfaye",
+  "customerPhone": "0912345678",
+  "items": [{ "menuItemId": 4, "quantity": 1 }]
+}
+
+### 6) Invalid order fields -> 400
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "restaurantId": 0,
+  "customerName": "A",
+  "customerPhone": "0912345678",
+  "items": []
+}
+
+### 7) Valid order, then retrieve its returned ID
+GET {{host}}/api/v1/orders/1001
+
+### 8) Deliberate exception -> 500 with traceId, no stack trace
+GET {{host}}/api/v1/orders/debug/throw
+
+### 9) ETB 480.505 -> rejected
+POST {{host}}/api/v1/validation/etb-amount
+Content-Type: application/json
+
+{ "amount": 480.505 }
+
+### 10) ETB 480.50 -> accepted
+POST {{host}}/api/v1/validation/etb-amount
+Content-Type: application/json
+
+{ "amount": 480.50 }
+
+### Ethiopian phone number test set
+GET {{host}}/api/v1/validation/phone-tests
