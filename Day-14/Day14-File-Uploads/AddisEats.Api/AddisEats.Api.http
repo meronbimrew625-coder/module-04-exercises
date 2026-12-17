@@ -1,0 +1,29 @@
+@baseUrl = http://localhost:5080
+@token = PASTE_A_VALID_JWT_HERE
+
+### Upload menu item photo (multipart/form-data; attach a real JPEG)
+POST {{baseUrl}}/api/v1/menu-items/1/photo
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=photoBoundary
+
+--photoBoundary
+Content-Disposition: form-data; name="file"; filename="doro.jpg"
+Content-Type: image/jpeg
+
+< ./sample.jpg
+--photoBoundary--
+
+### Read public menu photo
+GET {{baseUrl}}/api/v1/menu-items/1/photo
+
+### Upload courier confirmation
+POST {{baseUrl}}/api/v1/courier-confirmations
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=photoBoundary
+
+--photoBoundary
+Content-Disposition: form-data; name="file"; filename="delivery.jpg"
+Content-Type: image/jpeg
+
+< ./sample.jpg
+--photoBoundary--
