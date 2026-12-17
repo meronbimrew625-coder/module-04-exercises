@@ -1,0 +1,23 @@
+@baseUrl = http://localhost:5080
+@correlationId = day61-demo-correlation-001
+
+### Get an existing order
+GET {{baseUrl}}/api/orders/1001
+X-Correlation-Id: {{correlationId}}
+
+### Get a missing order
+GET {{baseUrl}}/api/orders/99999
+X-Correlation-Id: {{correlationId}}
+
+### Create an order
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+X-Correlation-Id: day61-create-demo
+
+{
+  "restaurantId": 7,
+  "items": [{ "menuItemId": 12, "quantity": 2 }]
+}
+
+### List restaurants
+GET {{baseUrl}}/api/restaurants

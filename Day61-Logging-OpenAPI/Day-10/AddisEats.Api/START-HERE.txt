@@ -1,0 +1,16 @@
+DAY 61 — LOGGING AND OPENAPI
+
+Extract this ZIP to:
+M:\IBT\module-04\module-04-exercises\Day-10\AddisEats.Api
+
+Open PowerShell and run:
+cd "M:\IBT\module-04\module-04-exercises\Day-10\AddisEats.Api"
+dotnet restore
+dotnet run --urls http://localhost:5080
+
+Open http://localhost:5080/swagger
+
+Work only in Day-10. Do not stage the old root AddisEats.Api folder.
+Complete and commit one exercise at a time.
+Exercise 4: record safe categories/fixes only, never actual personal data or secrets.
+Generate docs/openapi.json after starting the app, then commit it for Exercise 8.
