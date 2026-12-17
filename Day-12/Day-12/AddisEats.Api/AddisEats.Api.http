@@ -1,0 +1,54 @@
+@baseUrl = http://localhost:5080
+@token = PASTE_ACCESS_TOKEN_HERE
+
+### Public restaurant browse — should be 200 without token
+GET {{baseUrl}}/api/v1/restaurants
+
+### Public menu browse — should be 200 without token
+GET {{baseUrl}}/api/v1/menus
+
+### Login as courier — should return access token
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "mobileNumber": "+251955555555",
+  "password": "Courier123!"
+}
+
+### Login as Customer 1
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "mobileNumber": "+251911111111",
+  "password": "Customer123!"
+}
+
+### Courier tries to create menu — expected 403 with valid courier token
+POST {{baseUrl}}/api/v1/menus
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Courier-created menu",
+  "priceEtb": 100
+}
+
+### Customer 1 reads own order — expected 200
+GET {{baseUrl}}/api/v1/orders/order-100
+Authorization: Bearer {{token}}
+
+### Customer 1 attempts Customer 2 order — expected 403
+GET {{baseUrl}}/api/v1/orders/order-200
+Authorization: Bearer {{token}}
+
+### Verified restaurant policy — expected 201 with verified restaurant token
+POST {{baseUrl}}/api/v1/menus/verified-special
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Verified special",
+  "priceEtb": 250
+}
