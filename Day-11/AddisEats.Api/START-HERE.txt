@@ -1,0 +1,12 @@
+DAY 62 — AUTHENTICATION AND REFRESH TOKEN ROTATION
+Extract to:
+M:\IBT\module-04\module-04-exercises\Day-11\AddisEats.Api
+
+PowerShell:
+cd "M:\IBT\module-04\module-04-exercises\Day-11\AddisEats.Api"
+dotnet restore
+dotnet run --urls http://localhost:5080
+
+Swagger: http://localhost:5080/swagger
+Complete one exercise and one commit at a time.
+Do not commit real tokens, passwords, or signing secrets.
