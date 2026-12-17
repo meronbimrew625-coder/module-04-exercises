@@ -1,0 +1,38 @@
+@baseUrl = http://localhost:5080
+@token = PASTE_ACCESS_TOKEN_HERE
+
+### Register — role should always be Customer
+POST {{baseUrl}}/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "mobileNumber": "+251911234567",
+  "password": "ExamplePassword123!",
+  "role": "Restaurant"
+}
+
+### Login
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "mobileNumber": "+251911234567",
+  "password": "ExamplePassword123!"
+}
+
+### Place order — customerId and totalEtb should not be trusted
+POST {{baseUrl}}/api/v1/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "restaurantId": "restaurant-1",
+  "customerId": "forged-customer",
+  "totalEtb": 1,
+  "items": [
+    { "menuItemId": "item-1", "quantity": 1 }
+  ]
+}
+
+### Request 10 MB payload test using PowerShell or a REST client
+### Expected response: 413 Payload Too Large
